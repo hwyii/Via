@@ -25,6 +25,17 @@ type ColorMode = "light" | "dark";
 const CHINA_REGION_TOTAL = 34;
 const US_STATE_TOTAL = 50;
 
+function zoomScaledPointSize(size: number): maplibregl.ExpressionSpecification {
+  // Keep world-view dots compact and preserve their proportions as we zoom in.
+  return [
+    "interpolate", ["linear"], ["zoom"],
+    0, size * 0.2,
+    3, size * 0.45,
+    6, size,
+    10, size * 1.5,
+  ];
+}
+
 function getVisitType(trip: Pick<Trip, "visitType">): VisitType {
   return trip.visitType ?? "visited";
 }
@@ -436,9 +447,9 @@ export default function App() {
           id: "trip-points-transit-layer", type: "circle", source: "trip-points",
           paint: {
             "circle-color": THEME.transitPointColor,
-            "circle-radius": ["interpolate", ["linear"], ["zoom"], 1, 2, 6, 4],
+            "circle-radius": zoomScaledPointSize(4),
             "circle-opacity": THEME.transitPointOpacity,
-            "circle-stroke-width": 1,
+            "circle-stroke-width": zoomScaledPointSize(1),
             "circle-stroke-color": "rgba(15,23,42,0.8)"
           }
         });
@@ -446,9 +457,9 @@ export default function App() {
           id: "trip-points-layer", type: "circle", source: "trip-points",
           paint: {
             "circle-color": THEME.pointColor,
-            "circle-radius": ["interpolate", ["linear"], ["zoom"], 1, 2, 6, 4],
+            "circle-radius": zoomScaledPointSize(4),
             "circle-opacity": 1,
-            "circle-stroke-width": THEME.pointStrokeWidth,
+            "circle-stroke-width": zoomScaledPointSize(THEME.pointStrokeWidth),
             "circle-stroke-color": THEME.pointStrokeColor
           }
         });
@@ -484,7 +495,7 @@ export default function App() {
     });
     map.setPaintProperty("trip-points-layer", "circle-color", THEME.pointColor);
     map.setPaintProperty("trip-points-layer", "circle-stroke-color", THEME.pointStrokeColor);
-    map.setPaintProperty("trip-points-layer", "circle-stroke-width", THEME.pointStrokeWidth);
+    map.setPaintProperty("trip-points-layer", "circle-stroke-width", zoomScaledPointSize(THEME.pointStrokeWidth));
     map.setPaintProperty("trip-points-transit-layer", "circle-color", THEME.transitPointColor);
     map.setPaintProperty("trip-points-transit-layer", "circle-opacity", THEME.transitPointOpacity);
   }, [colorMode, embedPalette, mapReady]);

@@ -5,8 +5,8 @@
   ],
   "trips": [
     {
-      "id": "my3vk48l-a7wk4u",
-      "date": "2026-12-26",
+      "id": "mydow78g-ll17jp",
+      "date": "2027-01-02",
       "tag": "🌍",
       "visitType": "visited",
       "place": {
@@ -18,8 +18,34 @@
       }
     },
     {
-      "id": "my3vitw7-yb8zrg",
-      "date": "2026-12-26",
+      "id": "mydovhvi-4zg00p",
+      "date": "2027-01-02",
+      "tag": "🌍",
+      "visitType": "visited",
+      "place": {
+        "name": "Singapore",
+        "lat": 1.357107,
+        "lon": 103.8194992,
+        "countryIso2": "SG",
+        "admin1": null
+      }
+    },
+    {
+      "id": "mydov2bb-jr4kqe",
+      "date": "2027-01-02",
+      "tag": "🌍",
+      "visitType": "visited",
+      "place": {
+        "name": "Johor Bahru, Johor, Malaysia",
+        "lat": 1.5366667,
+        "lon": 103.7205556,
+        "countryIso2": "MY",
+        "admin1": null
+      }
+    },
+    {
+      "id": "my7zr2ce-8le5d7",
+      "date": "2026-12-29",
       "tag": "🌍",
       "visitType": "visited",
       "place": {
@@ -31,8 +57,8 @@
       }
     },
     {
-      "id": "my3vi72i-q3axpt",
-      "date": "2026-12-26",
+      "id": "my7zqigm-c9sno3",
+      "date": "2026-12-29",
       "tag": "🌍",
       "visitType": "visited",
       "place": {
@@ -40,19 +66,6 @@
         "lat": 3.1516964,
         "lon": 101.6942371,
         "countryIso2": "MY",
-        "admin1": null
-      }
-    },
-    {
-      "id": "my3vhppr-d41m68",
-      "date": "2026-12-26",
-      "tag": "🌍",
-      "visitType": "visited",
-      "place": {
-        "name": "Singapore",
-        "lat": 1.357107,
-        "lon": 103.8194992,
-        "countryIso2": "SG",
         "admin1": null
       }
     },
